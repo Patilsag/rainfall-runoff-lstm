@@ -40,9 +40,29 @@ def evaluate():
     plt.legend()
     plt.show()
 
-    # Calculate a simple error metric
+    # ... (existing prediction and inverse scaling code) ...
+
+    # 6. Calculate Metrics
+    # Nash-Sutcliffe Efficiency (NSE)
+    numerator = np.sum((y_test_real - preds_real)**2)
+    denominator = np.sum((y_test_real - np.mean(y_test_real))**2)
+    nse = 1 - (numerator / denominator)
+    
+    # Root Mean Squared Error (RMSE)
     rmse = np.sqrt(np.mean((y_test_real - preds_real)**2))
-    print(f"✅ Evaluation Complete. RMSE: {rmse:.2f} cfs")
+    
+    print("-" * 30)
+    print(f"📊 MODEL PERFORMANCE")
+    print(f"RMSE: {rmse:.2f} cfs")
+    print(f"NSE:  {nse:.4f}") 
+    print("-" * 30)
+    
+    if nse > 0.7:
+        print("Status: Excellent Model! Ready for USGS deployment.")
+    elif nse > 0.5:
+        print("Status: Good Model. Capturing the main signals.")
+    else:
+        print("Status: Needs work. Try increasing EPOCHS or HIDDEN_SIZE.")
 
 if __name__ == "__main__":
     evaluate()
