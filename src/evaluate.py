@@ -7,8 +7,8 @@ from model import RainfallRunoffLSTM
 def evaluate():
     # 1. Setup
     path = "data/processed_basin_01013500.csv"
-    input_size, hidden_size, num_layers, output_size = 3, 64, 2, 1
-    lookback = 30
+    input_size, hidden_size, num_layers, output_size = 3, 128, 2, 1
+    lookback = 60
     
     # 2. Load Data and Model
     X, y, scaler_y = prepare_sequences(path, lookback=lookback)

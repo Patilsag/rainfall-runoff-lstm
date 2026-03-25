@@ -6,12 +6,12 @@ import matplotlib.pyplot as plt
 
 # 1. Hyperparameters
 INPUT_SIZE = 3      # prcp, tmax, tmin
-HIDDEN_SIZE = 64    # "Memory" capacity
+HIDDEN_SIZE = 128    # "Memory" capacity
 NUM_LAYERS = 2      # Depth of the LSTM
 OUTPUT_SIZE = 1     # Predicting q_cfs
-LEARNING_RATE = 0.001
-EPOCHS = 50
-LOOKBACK = 30
+LEARNING_RATE = 0.0005
+EPOCHS = 300
+LOOKBACK = 60
 
 def train_model():
     # 2. Load Data

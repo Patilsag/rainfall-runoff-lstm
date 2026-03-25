@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Data and Models (Keep the structure, hide the files)
+data/raw/
+data/*.csv
+data/*.pth
+data/*.txt
