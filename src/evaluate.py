@@ -1,0 +1,48 @@
+import torch
+import matplotlib.pyplot as plt
+import numpy as np
+from sequencing import prepare_sequences
+from model import RainfallRunoffLSTM
+
+def evaluate():
+    # 1. Setup
+    path = "data/processed_basin_01013500.csv"
+    input_size, hidden_size, num_layers, output_size = 3, 64, 2, 1
+    lookback = 30
+    
+    # 2. Load Data and Model
+    X, y, scaler_y = prepare_sequences(path, lookback=lookback)
+    
+    # Use the same split as training (last 20% for testing)
+    train_size = int(len(X) * 0.8)
+    X_test, y_test = X[train_size:], y[train_size:]
+    
+    model = RainfallRunoffLSTM(input_size, hidden_size, num_layers, output_size)
+    model.load_state_dict(torch.load("data/runoff_model.pth"))
+    model.eval() # Set to evaluation mode
+    
+    # 3. Predict
+    with torch.no_grad():
+        predictions = model(X_test)
+    
+    # 4. Inverse Scale (Back to cfs units)
+    # We want to see real flow values, not 0.0 to 1.0 decimals
+    y_test_real = scaler_y.inverse_transform(y_test.numpy())
+    preds_real = scaler_y.inverse_transform(predictions.numpy())
+    
+    # 5. Plot the Hydrograph
+    plt.figure(figsize=(15, 6))
+    plt.plot(y_test_real, label='Actual Flow (USGS)', alpha=0.7)
+    plt.plot(preds_real, label='LSTM Prediction', alpha=0.7)
+    plt.title("Rainfall-Runoff Prediction: Actual vs Predicted")
+    plt.xlabel("Days (Test Period)")
+    plt.ylabel("Discharge (cfs)")
+    plt.legend()
+    plt.show()
+
+    # Calculate a simple error metric
+    rmse = np.sqrt(np.mean((y_test_real - preds_real)**2))
+    print(f"✅ Evaluation Complete. RMSE: {rmse:.2f} cfs")
+
+if __name__ == "__main__":
+    evaluate()
