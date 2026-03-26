@@ -13,7 +13,7 @@ This project implements a Deep Learning pipeline to predict river discharge usin
 | Metric | Value |
 | :--- | :--- |
 | **RMSE** | ~1932 cfs |
-| **NSE** | [Your NSE Value Here] |
+| **NSE** | [0.7338] |
 | **Lookback** | 30 Days |
 
 ---
